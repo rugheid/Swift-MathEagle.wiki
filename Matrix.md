@@ -60,3 +60,11 @@ let A = Matrix(filledWith: 3.0, dimensions: Dimensions(3, 2)
 \\ 3.0  3.0
 \\ 3.0  3.0
 ```
+
+### init(filledWith element: T, size: Int)
+Initialises a matrix with the given size filled with the given element. The type can be explicitly set or can be inferred from the element type.
+```swift
+let A = Matrix(filledWith: 3.0, size: 2)
+\\ 3.0  3.0
+\\ 3.0  3.0
+```
