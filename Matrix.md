@@ -1,4 +1,4 @@
-A matrix must be initialised with an element type. This type has to conform to the FullMathValue protocol. This means it must support all basic functions like +, -, /, ** (power operator), Equatable, Comparable. See the Math page for more info on additional protocols.
+A matrix must be initialised with an element type. This type has to conform to the FullMathValue protocol. This means it must support all basic functions like +, -, /, ** (power operator), Equatable, Comparable. See the [[Math page|Math]] for more info on additional protocols.
 
 #Init
 There are several ways to initialise a Matrix. The most common way is to initialise from an Array.
