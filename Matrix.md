@@ -25,7 +25,7 @@ let A = Matrix<Double>()
 ```
 
 ###init(dimensions: Dimensions, generator: (Index) -> T)
-Initialises the matrix with the given dimensions using a generator function. The generator function accepts an Index and returns an appropriate value. The index's rows and columns start with 0. The type can be explicitly set or can be inferred from the generator's return type. See the Dimensions page to learn more about how to initialise Dimensions.
+Initialises the matrix with the given dimensions using a generator function. The generator function accepts an Index and returns an appropriate value. The index's rows and columns start with 0. The type can be explicitly set or can be inferred from the generator's return type. See the [[Dimensions|Dimensions]] page to learn more about how to initialise Dimensions.
 ```swift
 // 2x3 matrix of inferred type Int, since the type of Index.row and Index.column are Int
 let A = Matrix(dimensions: Dimensions(2, 3), generator: { $0.row * $0.column })
@@ -43,3 +43,20 @@ let A = Matrix(size: 2, generator: { $0.row * $0.column })
 // 0  1
 ```
 Note that the generator is the final parameter, so a trailing closure can be used as well.
+
+###init(symmetrical elements: [T])
+Initialises a symmetrical matrix with the given elements. The size of the matrix equals (elements.count + 1)/2, so the number of elements should be odd, otherwise the last element won't be used. The type can be explicitly set or can be inferred from the elements type.
+```swift
+let A = Matrix(symmetrical: [1, 2, 3])
+// 1  2
+// 2  3
+```
+
+###init(filledWith element: T, dimensions: Dimensions)
+Initialises a matrix with the given dimensions filled with the given element. The type can be explicitly set or can be inferred from the element type. See the [[Dimensions|Dimensions]] page to learn more about how to initialise Dimensions.
+```swift
+let A = Matrix(filledWith: 3.0, dimensions: Dimensions(3, 2)
+\\ 3.0  3.0
+\\ 3.0  3.0
+\\ 3.0  3.0
+```
