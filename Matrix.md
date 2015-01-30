@@ -25,10 +25,21 @@ let A = Matrix<Double>()
 ```
 
 ###init(dimensions: Dimensions, generator: (Index) -> T)
-Initialises the matrix with the given dimensions using a generator function. The generator function accepts an Index and returns an appropriate value. The index's rows and columns start with 0. The type can be explicitly set or can be inferred from the generators return type. See the Dimensions page to learn more about how to initialise Dimensions.
+Initialises the matrix with the given dimensions using a generator function. The generator function accepts an Index and returns an appropriate value. The index's rows and columns start with 0. The type can be explicitly set or can be inferred from the generator's return type. See the Dimensions page to learn more about how to initialise Dimensions.
 ```swift
 // 2x3 matrix of inferred type Int, since the type of Index.row and Index.column are Int
 let A = Matrix(dimensions: Dimensions(2, 3), generator: { $0.row * $0.column })
-// 0   0   0
-// 0   1   2
+// 0  0  0
+// 0  1  2
 ```
+Note that the generator is the final parameter, so a trailing closure can be used as well.
+
+###init(size: Int, generator: (Index) -> T)
+Initialises a square matrix using a generator function. The generator function accepts an Index and returns an appropriate value. The index's rows and columns start with 0. The type can be explicitly set or can be inferred from the generator's  return type.
+```swift
+// 2x2 matrix of inferred type Int, since the type of Index.row and Index.column are Int
+let A = Matrix(size: 2, generator: { $0.row * $0.column })
+// 0  0
+// 0  1
+```
+Note that the generator is the final parameter, so a trailing closure can be used as well.
