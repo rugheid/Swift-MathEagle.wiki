@@ -174,4 +174,4 @@ Replaces the row at the given index with the given row vector.
 Returns the LU Decomposition as (L, U, P) so that P*self = L*U where L is a lower triangular matrix with 1 on it's diagonal, U is an upper triangular matrix and P is a permutation matrix. The Decomposition uses optimal pivoting.
 
 ### LUDecomposition(pivoting: Bool = true, optimalPivoting: Bool = true)
-Returns the LU Decomposition as (L, U, P) so that P*self = L*U where L is a lower triangular matrix with 1 on it's diagonal, U is an upper triangular matrix and P is a permutation matrix. If pivoting is true, the rows will be swapped if the pivot elements become 0. If optimalPivoting is true, the rows will be swapped so that the biggest element becomes the pivot element to increase stability.
+Returns the LU Decomposition as (L, U, P) so that P\*self = L\*U where L is a lower triangular matrix with 1 on it's diagonal, U is an upper triangular matrix and P is a permutation matrix. If pivoting is true, the rows will be swapped if the pivot elements become 0. If optimalPivoting is true, the rows will be swapped so that the biggest element becomes the pivot element to increase stability.
