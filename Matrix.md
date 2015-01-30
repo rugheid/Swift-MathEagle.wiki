@@ -55,7 +55,7 @@ let A = Matrix(symmetrical: [1, 2, 3])
 ### init(filledWith element: T, dimensions: Dimensions)
 Initialises a matrix with the given dimensions filled with the given element. The type can be explicitly set or can be inferred from the element type. See the [[Dimensions|Dimensions]] page to learn more about how to initialise Dimensions.
 ```swift
-let A = Matrix(filledWith: 3, dimensions: Dimensions(3, 2)
+let A = Matrix(filledWith: 3, dimensions: Dimensions(3, 2))
 // 3  3
 // 3  3
 // 3  3
@@ -85,4 +85,64 @@ let A = Matrix(diagonal: [1, 2, 3])
 // 1  0  0
 // 0  2  0
 // 0  0  3
+```
+
+
+# Element Manipulation
+Element manipulation is possible through subscript syntax and through more specific functions.
+
+### Subscript
+
+#### Get and set elements
+```swift
+var A = Matrix([[1, 2, 3], [4, 5, 6]])
+let x = A[0, 2] // x = 3
+A[0, 2] = 7
+// Now A equals
+// 1  2  7
+// 4  5  6
+```
+#### Get and set rows
+To get and set rows you have to work with [[Vector|Vector]].
+```swift
+var A = Matrix([[1, 2, 3], [4, 5, 6]])
+let x = A[1] // x = Vector([4, 5, 6])
+A[1] = Vector([7, 8, 9])
+// Now A equals
+// 1  2  3
+// 7  8  9
+```
+Note there is no subscript method for getting and setting columns, this will have to be done by using the explicit methods.
+
+#### Get and set subvectors
+To get and set subvectors you have to work with [[Vector|Vector]]. You will have to use a combination of an Int and an Range<Int> to define the subvector. [Int, Range<Int>] defines a subvector where the Int represent the row and the Range<Int> the included columns.
+```swift
+var A = Matrix([[1, 2, 3], [4, 5, 6], [7, 8, 9]])
+let x = A[1, 1...2] // x = Vector([5, 6])
+let y = A[0...1, 2] // y = Vector([3, 6])
+A[1, 1...2] = Vector([10, 11])
+// Now A equals
+// 1  2  3
+// 4  10 11
+// 7  8  9
+A[0...1, 2] = Vector([12, 13])
+// Now A equals
+// 1  2  12
+// 4  10 13
+// 7  8  9
+```
+
+#### Get and set submatrices
+To get and set submatrices you have to use Matrix.
+```swift
+var A = Matrix([[1, 2, 3], [4, 5, 6], [7, 8, 9]])
+let x = A[0...1, 1..2]
+// x equals
+// 2  3
+// 5  6
+A[0...1, 1...2] = Matrix([[10, 11], [12, 13]])
+// Now A equals
+// 1  10 11
+// 4  12 13
+// 7  8  9
 ```
