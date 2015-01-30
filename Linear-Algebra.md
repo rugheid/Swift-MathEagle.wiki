@@ -21,3 +21,18 @@ var A: Matrix<Int> = [[1, 2, 3], [4, 5, 6]]
 // A is now known to be of type Matrix<Int>
 A = [[7, 8], [9, 10]]
 ```
+You can construct an empty matrix of a certain type like this:
+```swift
+let A: Matrix<Double> = Matrix()
+-- or --
+let A = Matrix<Double>()
+```
+
+###init(dimensions: Dimensions, generator: (Index) -> T)
+Initialises the matrix with the given dimensions using a generator function. The generator function accepts an Index and returns an appropriate value. The index's rows and columns start with 0. The type can be explicitly set or can be inferred from the generators return type. See the Dimensions page to learn more about how to initialise Dimensions.
+```swift
+// 2x3 matrix of inferred type Int, since the type of Index.row and Index.column are Int
+let A = Matrix(dimensions: Dimensions(2, 3), generator: { $0.row * $0.column })
+// 0   0   0
+// 0   1   2
+```
