@@ -91,9 +91,9 @@ let A = Matrix(diagonal: [1, 2, 3])
 # Element Manipulation
 Element manipulation is possible through subscript syntax and through more specific functions.
 
-### Subscript
+## Subscript
 
-#### Get and set elements
+### Get and set elements
 ```swift
 var A = Matrix([[1, 2, 3], [4, 5, 6]])
 let x = A[0, 2] // x = 3
@@ -102,7 +102,7 @@ A[0, 2] = 7
 // 1  2  7
 // 4  5  6
 ```
-#### Get and set rows
+### Get and set rows
 To get and set rows you have to work with [[Vector|Vector]].
 ```swift
 var A = Matrix([[1, 2, 3], [4, 5, 6]])
@@ -114,7 +114,7 @@ A[1] = Vector([7, 8, 9])
 ```
 Note there is no subscript method for getting and setting columns, this will have to be done by using the explicit methods.
 
-#### Get and set subvectors
+### Get and set subvectors
 To get and set subvectors you have to work with [[Vector|Vector]]. You will have to use a combination of an Int and an Range<Int> to define the subvector. [Int, Range<Int>] defines a subvector where the Int represent the row and the Range<Int> the included columns.
 ```swift
 var A = Matrix([[1, 2, 3], [4, 5, 6], [7, 8, 9]])
@@ -132,7 +132,7 @@ A[0...1, 2] = Vector([12, 13])
 // 7  8  9
 ```
 
-#### Get and set submatrices
+### Get and set submatrices
 To get and set submatrices you have to use Matrix.
 ```swift
 var A = Matrix([[1, 2, 3], [4, 5, 6], [7, 8, 9]])
@@ -146,3 +146,21 @@ A[0...1, 1...2] = Matrix([[10, 11], [12, 13]])
 // 4  12 13
 // 7  8  9
 ```
+
+
+## Explicit Methods
+
+### element(row: Int, _ column: Int) -> T
+Returns the element at the given row and column. This method will raise an exception if the row and/or column are out of bounds.
+
+### setElement(atRow row: Int, atColumn: column Int, toElement element: T) {
+Replaces the element at the given row and column with the given element. This method will raise an exception if the row and/or column are out of bounds.
+
+### setElement(atIndex index: (Int, Int), toElement element: T)
+Replaces the element at the given row and column with the given element. This method will raise an exception if the row and/or column are out of bounds.
+
+### row(index: Int) -> Vector<T>
+Returns the row at the given index as a [[Vector|Vector]].
+
+### setRow(atIndex index: Int, toRow newRow: Vector<T>)
+Replaces the row at the given index with the given row vector.
