@@ -8,13 +8,13 @@ Both constants can be altered, so that the values don't have to be passed to eve
 
 # Methods
 
-## midpoint(a: Double, _ b: Double, _ f: (Double) -> Double, error err: Double? = nil, k_max: Int = 100, maxTime t_m: Double? = nil) -> Double
+## midpoint
 Uses the simple iterative midpoint rule.
 
 parameters:
-- `a`: The beginpoint of the interval.
-- `b`: The endpoint of the interval.
-- `f`: The function
-- `error`: The accuracy, standard set on `INTEGRATION_ACCURACY`.
-- `k_max`: The maximum number of iterations, standard set on 100.
-- `maxTime`: The maximum allowed time in seconds.
+- `a: Double`: The beginpoint of the interval.
+- `_ b: Double`: The endpoint of the interval.
+- `_ f: (Double) -> Double`: The function
+- `error err: Double`: The accuracy, standard set on `INTEGRATION_ACCURACY`.
+- `k_max: Double`: The maximum number of iterations, standard set on 100.
+- `maxTime t_m: Double`: The maximum allowed time in seconds.
