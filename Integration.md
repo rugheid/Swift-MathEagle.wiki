@@ -17,4 +17,16 @@ parameters:
 - `_ f: (Double) -> Double`: The function
 - `error err: Double`: The accuracy, standard set on `INTEGRATION_ACCURACY`.
 - `k_max: Double`: The maximum number of iterations, standard set on 100.
-- `maxTime t_m: Double`: The maximum allowed time in seconds.
+- `maxTime t_m: Double`: The maximum allowed time in seconds, standard set on `INTEGRATION_MAX_TIME`.
+
+## trapezoid
+
+## simpson
+
+## adaptiveSimpson
+
+# To Do
+Methods to implement:
+- [ ] Gauss-Kronrod Adaptive Quadrature
+- [ ] Clenshaw-Curtis Adaptive Quadrature
+- [ ] Multi-parameter integration
