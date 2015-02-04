@@ -20,13 +20,39 @@ parameters:
 - `maxTime t_m: Double`: The maximum allowed time in seconds, standard set on `INTEGRATION_MAX_TIME`.
 
 ## trapezoid
+Uses the simple iterative trapezoid rule.
+
+parameters:
+- `a: Double`: The beginpoint of the interval.
+- `_ b: Double`: The endpoint of the interval.
+- `_ f: (Double) -> Double`: The function
+- `error err: Double`: The accuracy, standard set on `INTEGRATION_ACCURACY`.
+- `k_max: Double`: The maximum number of iterations, standard set on 100.
+- `maxTime t_m: Double`: The maximum allowed time in seconds, standard set on `INTEGRATION_MAX_TIME`.
 
 ## simpson
+Uses the simple iterative Simpson rule.
+
+parameters:
+- `a: Double`: The beginpoint of the interval.
+- `_ b: Double`: The endpoint of the interval.
+- `_ f: (Double) -> Double`: The function
+- `error err: Double`: The accuracy, standard set on `INTEGRATION_ACCURACY`.
+- `k_max: Double`: The maximum number of iterations, standard set on 100.
+- `maxTime t_m: Double`: The maximum allowed time in seconds, standard set on `INTEGRATION_MAX_TIME`.
 
 ## adaptiveSimpson
+Uses the adaptive Simpson rule.
+
+parameters:
+- `a: Double`: The beginpoint of the interval.
+- `_ b: Double`: The endpoint of the interval.
+- `_ f: (Double) -> Double`: The function
+- `error err: Double`: The accuracy, standard set on `INTEGRATION_ACCURACY`.
+- `k_max: Double`: The maximum number of iterations, standard set on 100.
+- `maxTime t_m: Double`: The maximum allowed time in seconds, standard set on `INTEGRATION_MAX_TIME`.
 
 # To Do
-Methods to implement:
-- [ ] Gauss-Kronrod Adaptive Quadrature
-- [ ] Clenshaw-Curtis Adaptive Quadrature
-- [ ] Multi-parameter integration
+- [ ] Implement Gauss-Kronrod Adaptive Quadrature
+- [ ] Implement Clenshaw-Curtis Adaptive Quadrature
+- [ ] Implement Multi-parameter integration
