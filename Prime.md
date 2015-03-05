@@ -1,0 +1,1 @@
+This page contains all info for prime number functions.
