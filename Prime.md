@@ -1,8 +1,27 @@
-Prime functions are currently only supported for Int, but they will be converted to generic forms.
+Almost all prime functions are totally generic, so you can use them with every type that adopts the desired protocols. Off course all basic types like Int, UInt, Double, ... are already implemented, but you can create your own type and adopt the protocols to make use of these prime functions as well.
 
-## isPrime(n: Int)
+The functions that are not generic yet will be converted.
 
-Returns whether the given integer is prime.
+## isPrime(x: X)
+
+Returns whether the given number is prime.
+
+protocols to adopt:
+* Equatable
+* Comparable
+* Addable
+* Modulable
+* Powerable
+* IntegerLiteralConvertible
+
+## areCoprime(a: X, b: X)
+
+Returns whether the given numbers are coprime. This means their greatest common divisor equals 1.
+
+protocols to adopt:
+* Equatable
+* Modulable
+* IntegerLiteralConvertible
 
 ## primesUpTo(n: Int)
 
