@@ -197,6 +197,38 @@ Returns the determinant of the matrix.
 
 Returns the diagonal elements of the matrix.
 
+### maxElement: T
+
+Returns the maximal element of the matrix.
+
+### minElement: T
+
+Returns the minimal element of the matrix.
+
+### transpose: Matrix<T>
+
+Returns the transpose of the matrix.
+
+### isEmpty: Bool
+
+Returns whether the matrix is empty. This means the dimensions of the matrix are equal to (0, 0).
+
+### isZero: Bool
+
+Returns whether the matrix is zero. This means all elements of the matrix are zero. Empty matrices are also zero.
+
+### isSquare: Bool
+
+Returns whether the matrix is square. Note that you could also use the isSquare property of Dimensions like matrix.dimensions.isSquare .
+
+### isDiagonal: Bool
+
+Returns whether the matrix is diagonal. This means all elements that are not on the main diagonal are zero. An empty matrix is also diagonal.
+
+### isSymmetrical: Bool
+
+Returns whether the matrix is symmetrical.
+
 
 # Factorisations / Decompositions
 
