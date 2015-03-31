@@ -3,6 +3,7 @@ This wiki is meant to include all necessary documentation to learn how to work w
 
 # Take a look at
 - [[Linear Algebra|Linear Algebra]] for matrix and vector math.
+- [[Function|Functions]] for general math functions.
 - [[Prime|Prime]] for prime number functions.
 - [[Solver|Solver]] for function root finding.
 - [[Optimization|Optimization]] for function optimisation.
