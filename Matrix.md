@@ -166,6 +166,38 @@ Returns the row at the given index as a [[Vector|Vector]].
 Replaces the row at the given index with the given row vector.
 
 
+# Basic Properties
+
+### copy: Matrix<T>
+
+Returns a copy of the matrix.
+
+### description: String
+
+Returns a textual representation of the matrix. This conforms to the array literal.
+example: [[1, 2], [3, 4], [5, 6]]
+
+### dimensions: Dimensions
+
+Returns a Dimensions object representing the dimensions of the matrix.
+
+### size: Int
+
+Returns the size of the matrix if the matrix is square. If the matrix is not square, an exception will be raised.
+
+### trace: T
+
+Returns the trace of the matrix. This is the sum of the diagonal elements of the matrix. Exceptions will be raised if the matrix is empty or if the matrix is not square.
+
+### determinant: T
+
+Returns the determinant of the matrix.
+
+### diagonalElements: [T]
+
+Returns the diagonal elements of the matrix.
+
+
 # Factorisations / Decompositions
 
 ## LU Decomposition
