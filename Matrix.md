@@ -24,6 +24,25 @@ let A: Matrix<Double> = Matrix()
 let A = Matrix<Double>()
 ```
 
+### init(elementsList: [T], rows: Int)
+Initialises the matrix with the given number of rows. The matrix is filled from left to right, top to bottom, using the elements in the given elements list. The number of elements in the list must be a multiple of rows, otherwise an exception will be raised.
+```swift
+// Inferred matrix type Int
+let A = Matrix(elementsList: [1, 2, 3, 4, 5, 6], rows: 2)
+// 1  2  3
+// 4  5  6
+```
+
+### init(elementsList: [T], columns: Int)
+Initialises the matrix with the given number of columns. The matrix is filled from left to right, top to bottom, using the elements in the given elements list. The number of elements in the list must be a multiple of columns, otherwise an exception will be raised.
+```swift
+// Inferred matrix type Int
+let A = Matrix(elementsList: [1, 2, 3, 4, 5, 6], columns: 2)
+// 1  2
+// 3  4
+// 5  6
+```
+
 ### init(dimensions: Dimensions, generator: (Index) -> T)
 Initialises the matrix with the given dimensions using a generator function. The generator function accepts an Index and returns an appropriate value. The index's rows and columns start with 0. The type can be explicitly set or can be inferred from the generator's return type. See the [[Dimensions|Dimensions]] page to learn more about how to initialise Dimensions.
 ```swift
@@ -191,11 +210,102 @@ Returns the trace of the matrix. This is the sum of the diagonal elements of the
 
 ### determinant: T
 
-Returns the determinant of the matrix.
+Returns the determinant of the matrix. Note that the determinant is also returned in the full LU Decomposition, see [LUDecomposition(pivoting: Bool = true, optimalPivoting: Bool = true)]
 
 ### diagonalElements: [T]
 
-Returns the diagonal elements of the matrix.
+Returns the diagonal elements of the matrix. This also supports setting to set the diagonal elements of the matrix:
+```swift
+let A = matrix([[1, 2, 3], [4, 5, 6]])
+// 1  2  3
+// 4  5  6
+
+A.diagonalElements = [7, 8]
+// A now equals:
+// 7  2  3
+// 4  8  6
+```
+
+### diagonalElements(_ n: Int = 0) -> [T]
+
+Returns the elements on the nth diagonal. Positive n stand for superdiagonals, negative n stand for subdiagonals.
+```swift
+let A = Matrix([[1, 2, 3], [4, 5, 6]])
+// 1  2  3
+// 4  5  6
+diagonalElements()   // [1, 5]
+diagonalElements(1)  // [2, 6]
+diagonalElements(-1) // [4]
+```
+
+### upperTriangle: Matrix<T>
+
+Returns a new matrix with all elements under the main diagonal set to zero.
+```swift
+let A = Matrix([[1, 2, 3], [4, 5, 6]])
+// 1  2  3
+// 4  5  6
+A.upperTriangle
+// 1  2  3
+// 0  5  6
+```
+
+### upperTriangle(_ n: Int = 0) -> Matrix<T>
+
+Returns a new matrix with all elements under the diagonal at the given index set to zero.
+An exception will be thrown if the diagonal at the given index does not exist. The number of superdiagonals is equal to the number of columns minus one, the number of subdiagonals is equal to the number of rows minus one. So the exception is called if -n > the number of rows or n > the number of columns.
+```swift
+let A = [[1, 2, 3], [4, 5, 6]]
+// 1  2  3
+// 4  5  6
+
+A.upperTriangle()
+// 1  2  3
+// 0  5  6
+
+A.upperTriangle(1)
+// 0  2  3
+// 0  0  6
+
+A.upperTriangle(-1)
+// 1  2  3
+// 4  5  6
+```
+
+### lowerTriangle: Matrix<T>
+
+Returns a new matrix with the elements above the main diagonal set to zero.
+```swift
+let A = [[1, 2, 3], [4, 5, 6]]
+// 1  2  3
+// 4  5  6
+
+A.lowerTriangle
+// 1  0  0
+// 4  5  0
+```
+
+### lowerTriangle(_ n: Int = 0) -> Matrix<T>
+
+Returns a new matrix with the elements above the diagonal at the given index set to zero.
+An exception will be thrown if the diagonal at the given index does not exist. The number of superdiagonals is equal to the number of columns minus one, the number of subdiagonals is equal to the number of rows minus one. So the exception is called if -n > the number of rows or n > the number of columns.
+```swift
+let A = [[1, 2, 3], [4, 5, 6]]
+// 1  2  3
+// 4  5  6
+
+A.lowerTriangle()
+// 1  0  0
+// 4  5  0
+
+A.lowerTriangle(1)
+// 1  2  0
+// 4  5  6
+
+A.lowerTriangle(-1)
+// 0  0  0
+// 4  0  0
+```
 
 ### maxElement: T
 
@@ -208,6 +318,14 @@ Returns the minimal element of the matrix.
 ### transpose: Matrix<T>
 
 Returns the transpose of the matrix.
+
+### conjugate: Matrix<T>
+
+Returns the conjugate of the matrix. This does nothing if T is not Complex. Otherwise it returns a new matrix where every element is replaced with it's complex conjugate. This means complex numbers of the form a + bi are replaced with a - bi.
+
+### conjugateTranspose: Matrix<T>
+
+Returns the conjugate transpose of the matrix. This is also called the hermitian transpose.
 
 ### isEmpty: Bool
 
@@ -229,6 +347,49 @@ Returns whether the matrix is diagonal. This means all elements that are not on 
 
 Returns whether the matrix is symmetrical.
 
+### isUpperTriangular: Bool
+
+Returns whether the matrix is upper triangular. This means all elements below the main diagonal are zero and the matrix is square. If you would like to see whether all elements below the main diagonal are zero, see [isUpperTriangular(_ n: Int = 0, mustBeSquare: Bool = true) -> Bool] with mustBeSquare set to false.
+
+### isUpperTriangular(_ n: Int = 0, mustBeSquare: Bool = true) -> Bool
+
+Returns whether the matrix is upper triangular with respect to the diagonal at the given index. If mustBeSquare is true the matrix must be square to be upper triangular.
+
+### isUpperHessenberg: Bool
+
+Returns whether the matrix is upper Hessenberg. This means all elements below the first subdiagonal are zero.
+```swift
+let A = Matrix([[1, 2, 3], [4, 5, 6], [0, 7, 8]])
+// 1  2  3
+// 4  5  6
+// 0  7  8
+
+A.upperHessenberg // returns true
+```
+
+### isLowerTriangular: Bool
+
+Returns whether the matrix is lower triangular. This means all elements above the main diagonal are zero and the matrix is square.
+
+### isLowerTriangular(_ n: Int = 0, mustBeSquare: Bool = true) -> Bool
+
+Returns whether the matrix is lower triangular with respect to the diagonal at the given index. This means all elements above that diagonal are zero. If mustBeSquare is true, the matrix must be square to be lower triangular.
+
+### isLowerHessenberg: Bool
+
+Returns whether the matrix is lower Hessenberg. This means all elements above the first superdiagonal are zero.
+```swift
+let A = Matrix([[1, 2, 0], [4, 5, 6], [7, 8, 9]])
+// 1  2  0
+// 4  5  6
+// 7  8  9
+
+A.isLowerHessenberg // returns true
+```
+
+### isHermitian: Bool
+
+Returns whether the matrix is Hermitian. This means the matrix is equal to it's conjugate transpose, see [conjugateTranspose: Matrix<T>].
 
 # Factorisations / Decompositions
 
