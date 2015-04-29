@@ -175,7 +175,7 @@ Returns a copy of the matrix.
 ### description: String
 
 Returns a textual representation of the matrix. This conforms to the array literal.
-example: [[1, 2], [3, 4], [5, 6]]
+example: \[\[1, 2\], \[3, 4\], \[5, 6\]\]
 
 ### dimensions: Dimensions
 
