@@ -16,9 +16,9 @@ Returns a list of all divisors of the given number, this includes x and 1. The l
 protocols to adopt:
 * Equatable
 * Comparable
-* [[Modulable|Math|Modulable]]
-* [[Dividable|Math|Dividable]]
-* [[Powerable|Math|Powerable]], PowerType has to adopt Comparable, Addable and IntegerLiteralConvertible
+* [[Modulable|Math]]
+* [[Dividable|Math]]
+* [[Powerable|Math]], PowerType has to adopt Comparable, Addable and IntegerLiteralConvertible
 * IntegerLiteralConvertible
 
 ## properDivisors(x: X) -> [X]
@@ -28,9 +28,9 @@ Returns a list of all proper divisors of the given number, this does not include
 protocols to adopt:
 * Equatable
 * Comparable
-* Modulable
-* Dividable
-* Powerable, PowerType has to adopt Comparable, Addable and IntegerLiteralConvertible
+* [[Modulable|Math]]
+* [[Dividable|Math]]
+* [[Powerable|Math]], PowerType has to adopt Comparable, Addable and IntegerLiteralConvertible
 * IntegerLiteralConvertible
 
 ## isPerfect(x: X) -> Bool
@@ -40,10 +40,10 @@ Returns whether the given number is perfect. This means the sum of its proper di
 protocols to adopt:
 * Equatable
 * Comparable
-* Addable
-* Modulable
-* Dividable
-* Powerable, PowerType has to adopt Comparable, Addable and IntegerLiteralConvertible
+* [[Addable|Math]]
+* [[Modulable|Math]]
+* [[Dividable|Math]]
+* [[Powerable|Math]], PowerType has to adopt Comparable, Addable and IntegerLiteralConvertible
 * IntegerLiteralConvertible
 
 ## gcd(a: X, b: X) -> X
@@ -52,7 +52,7 @@ Returns the greatest common divisor of the two given numbers.
 
 protocols to adopt:
 * Equatable
-* Modulable
+* [[Modulable|Math]]
 * IntegerLiteralConvertible
 
 ## factorial(x: X) -> X
@@ -61,9 +61,9 @@ Returns the factorial of the given number, this is x! .
 
 protocols to adopt:
 * Comparable
-* Substractable
-* Multiplicable
-* SetCompliant
+* [[Substractable|Math]]
+* [[Multiplicable|Math]]
+* [[SetCompliant|Math]]
 * IntegerLiteralConvertible
 
 ## fib(x: X) -> X
@@ -72,8 +72,8 @@ Returns the x'th Fibonacci number F(x) where F(0) = 0 and F(1) = 1.
 
 protocols to adopt:
 * Hashable
-* Addable
-* Substractable
+* [[Addable|Math]]
+* [[Substractable|Math]]
 * IntegerLiteralConvertible
 
 ## sum(seq: SequenceType) -> Element
@@ -81,7 +81,7 @@ protocols to adopt:
 Returns the sum of all elements in the given sequence.
 
 The element type of the sequence must adopt the following protocols:
-* Addable
+* [[Addable|Math]]
 * IntegerLiteralConvertible
 
 ## product(seq: SequenceType) -> Element
@@ -89,5 +89,5 @@ The element type of the sequence must adopt the following protocols:
 Returns the product of all elements in the given sequence.
 
 The element type of the sequence must adopt the following protocols:
-* Multiplicable
+* [[Multiplicable|Math]]
 * IntegerLiteralConvertible
