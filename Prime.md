@@ -9,9 +9,9 @@ Returns whether the given number is prime.
 protocols to adopt:
 * Equatable
 * Comparable
-* Addable
-* Modulable
-* Powerable
+* [[Addable|Math]]
+* [[Modulable|Math]]
+* [[Powerable|Math]]
 * IntegerLiteralConvertible
 
 ## areCoprime(a: X, b: X)
@@ -20,7 +20,7 @@ Returns whether the given numbers are coprime. This means their greatest common 
 
 protocols to adopt:
 * Equatable
-* Modulable
+* [[Modulable|Math]]
 * IntegerLiteralConvertible
 
 ## primesUpTo(n: Int)
