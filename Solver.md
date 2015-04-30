@@ -15,11 +15,21 @@ Uses a simple 'binary search' to reduce the interval iteratively. An interval ne
 parameters:
 - `a: Double`: The beginpoint of the interval to start the search in.
 - `_ b: Double`: The endpoint of the interval to start the search in.
-- `_ f: (Double) -> Double`: The function to find the root of.
 - `accuracy err: Double? = nil`: The accuracy, this is standard set to SOLVER_ACCURACY.
 - `maxTime t_m: Double? = nil`: The allowed time for the solving, this is standard set to SOLVER_MAX_TIME.
+- `_ f: (Double) -> Double`: The function to find the root of.
 
 ## newton
+
+Uses Newton's method.
+
+parameters:
+- `x0: Double`: The starting value for Newton's method.
+- `df: ((Double) -> Double)? = nil`: The derivative of the function. When this is nil, the derivative will be estimated.
+- `error err: Double? = nil`: The accuracy, this is standard set to SOLVER_ACCURACY.
+- `k_max: Int = 100`: The maximum number of iterations allowed to take.
+- `maxTime t_m: Double? = nil`: The allowed time for the solving, this is standard set to SOLVER_MAX_TIME.
+- `f: (Double) -> Double`: The function
 
 # To Do
 - [ ] Implement general solve method.
