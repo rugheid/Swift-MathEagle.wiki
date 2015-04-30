@@ -75,3 +75,19 @@ protocols to adopt:
 * Addable
 * Substractable
 * IntegerLiteralConvertible
+
+## sum(seq: SequenceType) -> Element
+
+Returns the sum of all elements in the given sequence.
+
+The element type of the sequence must adopt the following protocols:
+* Addable
+* IntegerLiteralConvertible
+
+## product(seq: SequenceType) -> Element
+
+Returns the product of all elements in the given sequence.
+
+The element type of the sequence must adopt the following protocols:
+* Multiplicable
+* IntegerLiteralConvertible
