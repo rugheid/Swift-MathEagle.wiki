@@ -5,7 +5,7 @@ The functions file defines basic math functions. Most of the functions are compl
 Returns an Int representing the sign of the given number, this is -1, 0 or +1.
 
 protocols to adopt:
-* Equatable
+* [[Equatable|Math|Equatable]]
 * Comparable
 * IntegerLiteralConvertible
 
