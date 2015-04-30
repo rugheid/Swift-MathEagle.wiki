@@ -14,10 +14,10 @@ Uses the simple iterative midpoint rule.
 parameters:
 - `a: Double`: The beginpoint of the interval.
 - `_ b: Double`: The endpoint of the interval.
-- `_ f: (Double) -> Double`: The function
 - `error err: Double`: The accuracy, standard set on `INTEGRATION_ACCURACY`.
 - `k_max: Double`: The maximum number of iterations, standard set on 100.
 - `maxTime t_m: Double`: The maximum allowed time in seconds, standard set on `INTEGRATION_MAX_TIME`.
+- `_ f: (Double) -> Double`: The function.
 
 ## trapezoid
 Uses the simple iterative trapezoid rule.
@@ -25,10 +25,10 @@ Uses the simple iterative trapezoid rule.
 parameters:
 - `a: Double`: The beginpoint of the interval.
 - `_ b: Double`: The endpoint of the interval.
-- `_ f: (Double) -> Double`: The function
 - `error err: Double`: The accuracy, standard set on `INTEGRATION_ACCURACY`.
 - `k_max: Double`: The maximum number of iterations, standard set on 100.
 - `maxTime t_m: Double`: The maximum allowed time in seconds, standard set on `INTEGRATION_MAX_TIME`.
+- `_ f: (Double) -> Double`: The function.
 
 ## simpson
 Uses the simple iterative Simpson rule.
@@ -36,10 +36,10 @@ Uses the simple iterative Simpson rule.
 parameters:
 - `a: Double`: The beginpoint of the interval.
 - `_ b: Double`: The endpoint of the interval.
-- `_ f: (Double) -> Double`: The function
 - `error err: Double`: The accuracy, standard set on `INTEGRATION_ACCURACY`.
 - `k_max: Double`: The maximum number of iterations, standard set on 100.
 - `maxTime t_m: Double`: The maximum allowed time in seconds, standard set on `INTEGRATION_MAX_TIME`.
+- `_ f: (Double) -> Double`: The function.
 
 ## adaptiveSimpson
 Uses the adaptive Simpson rule.
@@ -47,12 +47,13 @@ Uses the adaptive Simpson rule.
 parameters:
 - `a: Double`: The beginpoint of the interval.
 - `_ b: Double`: The endpoint of the interval.
-- `_ f: (Double) -> Double`: The function
 - `error err: Double`: The accuracy, standard set on `INTEGRATION_ACCURACY`.
 - `k_max: Double`: The maximum number of iterations, standard set on 100.
 - `maxTime t_m: Double`: The maximum allowed time in seconds, standard set on `INTEGRATION_MAX_TIME`.
+- `_ f: (Double) -> Double`: The function.
 
 # To Do
+- [ ] Implement general integrate function.
 - [ ] Implement Gauss-Kronrod Adaptive Quadrature
 - [ ] Implement Clenshaw-Curtis Adaptive Quadrature
 - [ ] Implement Multi-parameter integration
