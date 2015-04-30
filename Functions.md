@@ -5,7 +5,7 @@ The functions file defines basic math functions. Most of the functions are compl
 Returns an Int representing the sign of the given number, this is -1, 0 or +1.
 
 protocols to adopt:
-* [[Equatable|Math|Equatable]]
+* Equatable
 * Comparable
 * IntegerLiteralConvertible
 
@@ -16,9 +16,9 @@ Returns a list of all divisors of the given number, this includes x and 1. The l
 protocols to adopt:
 * Equatable
 * Comparable
-* Modulable
-* Dividable
-* Powerable, PowerType has to adopt Comparable, Addable and IntegerLiteralConvertible
+* [[Modulable|Math|Modulable]]
+* [[Dividable|Math|Dividable]]
+* [[Powerable|Math|Powerable]], PowerType has to adopt Comparable, Addable and IntegerLiteralConvertible
 * IntegerLiteralConvertible
 
 ## properDivisors(x: X) -> [X]
