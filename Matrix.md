@@ -24,6 +24,8 @@ let A: Matrix<Double> = Matrix()
 let A = Matrix<Double>()
 ```
 
+Note that **for high performance applications the initialisers using a flat elements list should be used**. Otherwise the given nested array must be flattened out for the matrix' inner structure. For small matrices however the nested array form is usually clearer.
+
 ### init(elementsList: [T], rows: Int)
 Initialises the matrix with the given number of rows. The matrix is filled from left to right, top to bottom, using the elements in the given elements list. The number of elements in the list must be a multiple of rows, otherwise an exception will be raised.
 ```swift
