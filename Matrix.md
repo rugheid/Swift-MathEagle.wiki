@@ -108,6 +108,55 @@ let A = Matrix(diagonal: [1, 2, 3])
 // 0  0  3
 ```
 
+## Generating Random Matrices
+There are multiple ways of generating random matrices. The shortest forms require an explicit specification of the type of the matrix.
+
+### init(randomWithDimensions dimensions: Dimensions)
+Creates a random matrix with the given dimensions. You need to specify the type of the matrix explicitly.
+```swift
+// A random 2x6 Float matrix
+let A = Matrix<Float>(randomWithDimensions: Dimensions(2, 6))
+-- or --
+let A: Matrix<Float> = Matrix(randomWithDimensions: Dimensions(2, 6))
+```
+
+### init(randomWithSize size: Int)
+Creates a random square matrix with the given size. You need to specify the type of the matrix explicitly.
+```swift
+// A random 5x5 Float matrix
+let A = Matrix<Float>(randomWithSize: 5)
+-- or --
+let A: Matrix<Float> = Matrix(randomWithSize: 5)
+```
+
+### init(randomWithDimensions dimensions: Dimensions, intervals: ClosedInterval<T.RandomIntervalType>...)
+Creates a random matrix with the given dimensions. The generated values will lie in the given interval. You should only use multiple intervals if you want to generate a random Complex matrix. The first interval then specifies the interval for the real part, the second specifies the interval for the complex part. The intervals should be of type Double. You need to specify the type of the matrix explicitly.
+```swift
+// A random 2x6 Float matrix whose values lie between -10 and 10 (both values included)
+let A = Matrix<Float>(randomWithDimensions: Dimensions(2, 6), intervals: -10...10)
+-- or --
+let A: Matrix<Float> = Matrix(randomWithDimensions: Dimensions(2, 6), intervals: -10...10)
+
+// A random 2x6 Complex matrix whose real parts lie between 0 and 5 and whose complex parts lie between -5 and 0.
+let A = Matrix<Complex>(randomWithDimensions: Dimensions(2, 6), intervals: 0...5, -5...0)
+-- or --
+let A: Matrix<Complex> = Matrix(randomWithDimensions: Dimensions(2, 6), intervals: 0...5, -5...0)
+```
+
+### init(randomWithSize size: Int, intervals: ClosedInterval<T.RandomIntervalType>...)
+Creates a random square matrix with the given size. The generated values will lie in the given interval. You should only use multiple intervals if you want to generate a random Complex matrix. The first interval then specifies the interval for the real part, the second specifies the interval for the complex part. The intervals should be of type Double. You need to specify the type of the matrix explicitly.
+```swift
+// A random 5x5 Float matrix whose values lie between -10 and 10 (both values included)
+let A = Matrix<Float>(randomWithSize: 5, intervals: -10...10)
+-- or --
+let A: Matrix<Float> = Matrix(randomWithDimensions: Dimensions(2, 6), intervals: -10...10)
+
+// A random 5x5 Complex matrix whose real parts lie between 0 and 5 and whose complex parts lie between -5 and 0.
+let A = Matrix<Complex>(randomWithSize: 5, intervals: 0...5, -5...0)
+-- or --
+let A: Matrix<Complex> = Matrix(randomWithDimensions: Dimensions(2, 6), intervals: 0...5, -5...0)
+```
+
 
 # Element Manipulation
 Element manipulation is possible through subscript syntax and through more specific functions.
