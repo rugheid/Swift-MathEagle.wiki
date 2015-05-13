@@ -238,6 +238,44 @@ Returns the row at the given index as a [[Vector|Vector]].
 Replaces the row at the given index with the given row vector.
 
 
+# Operators
+All basic operators work for matrices as expected.
+```swift
+let A = Matrix([[1, 2, 3], [4, 5, 6], [7, 8, 9]])
+let B = Matrix([[9, 8, 7], [6, 5, 4], [3, 2, 1]])
+
+A + B
+// 10 10 10
+// 10 10 10
+// 10 10 10
+
+A - B
+// -8 -6 -4
+// -2  0  2
+//  4  6  8
+
+A * B
+//  30  24  18
+//  84  69  54
+// 138 114  90
+
+5 * A
+-- or --
+A * 5
+//  5 10 15
+// 20 25 30
+// 35 40 45
+
+-A
+// -1 -2 -3
+// -4 -5 -6
+// -7 -8 -9
+
+A == B
+// false
+```
+
+
 # Basic Properties
 
 ### copy: Matrix<T>
