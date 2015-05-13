@@ -123,6 +123,8 @@ A[0, 2] = 7
 // 1  2  7
 // 4  5  6
 ```
+Note that `A[0][2]` will also work, but this will first extract one of the rows as a Vector and then fetch the desired element from the returned Vector. This is much slower and should not be used.
+
 ### Get and set rows
 To get and set rows you have to work with [[Vector|Vector]].
 ```swift
