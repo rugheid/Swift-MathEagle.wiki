@@ -4,7 +4,7 @@ This wiki is meant to include all necessary documentation to learn how to work w
 # Installation
 MathEagle is currently not available as a Cocoa Touch framework, so for iOS applications the fastest way of installation is to drag all files in the MathEagle/Source folder to your project and add them to the target.
 
-For Mac applications however, you can just import the framework. You can download it [here](MathEagle.framework). Just add it to your project and make sure to add it to 'Embedded Binaries' in the general tab of your target.
+For Mac applications however, you can just import the framework. You can find the framework in the source files. Just add it to your project and make sure to add it to 'Embedded Binaries' in the general tab of your target.
 
 # Take a look at
 - [[Math|Math]] for important constants and basic MathEagle protocols.
