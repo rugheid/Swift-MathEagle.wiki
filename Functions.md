@@ -1,5 +1,7 @@
 The functions file defines basic math functions. Most of the functions are completely generic, the non-generic functions will be converted in the future.
 
+# Basic Functions
+
 ## sign(x: X) -> Int
 
 Returns an Int representing the sign of the given number, this is -1, 0 or +1.
@@ -7,52 +9,6 @@ Returns an Int representing the sign of the given number, this is -1, 0 or +1.
 protocols to adopt:
 * Equatable
 * Comparable
-* IntegerLiteralConvertible
-
-## divisors(x: X) -> [X]
-
-Returns a list of all divisors of the given number, this includes x and 1. The list will be sorted ascending.
-
-protocols to adopt:
-* Equatable
-* Comparable
-* [[Modulable|Math]]
-* [[Dividable|Math]]
-* [[Powerable|Math]], PowerType has to adopt Comparable, Addable and IntegerLiteralConvertible
-* IntegerLiteralConvertible
-
-## properDivisors(x: X) -> [X]
-
-Returns a list of all proper divisors of the given number, this does not include x, but it does include 1. The list will be sorted ascending.
-
-protocols to adopt:
-* Equatable
-* Comparable
-* [[Modulable|Math]]
-* [[Dividable|Math]]
-* [[Powerable|Math]], PowerType has to adopt Comparable, Addable and IntegerLiteralConvertible
-* IntegerLiteralConvertible
-
-## isPerfect(x: X) -> Bool
-
-Returns whether the given number is perfect. This means the sum of its proper divisors equals the number itself. 6 is an example.
-
-protocols to adopt:
-* Equatable
-* Comparable
-* [[Addable|Math]]
-* [[Modulable|Math]]
-* [[Dividable|Math]]
-* [[Powerable|Math]], PowerType has to adopt Comparable, Addable and IntegerLiteralConvertible
-* IntegerLiteralConvertible
-
-## gcd(a: X, b: X) -> X
-
-Returns the greatest common divisor of the two given numbers.
-
-protocols to adopt:
-* Equatable
-* [[Modulable|Math]]
 * IntegerLiteralConvertible
 
 ## factorial(x: X) -> X
@@ -90,4 +46,103 @@ Returns the product of all elements in the given sequence.
 
 The element type of the sequence must adopt the following protocols:
 * [[Multiplicable|Math]]
+* IntegerLiteralConvertible
+
+# Divisor Functions
+
+## divisors(x: X) -> [X]
+
+Returns a list of all divisors of the given number, this includes x and 1. The list will be sorted ascending.
+
+protocols to adopt:
+* Equatable
+* Comparable
+* [[Modulable|Math]]
+* [[Dividable|Math]]
+* [[RealPowerable|Math]], RealPowerType has to adopt Comparable, Addable and IntegerLiteralConvertible
+* IntegerLiteralConvertible
+
+## properDivisors(x: X) -> [X]
+
+Returns a list of all proper divisors of the given number, this does not include x, but it does include 1. The list will be sorted ascending.
+
+protocols to adopt:
+* Equatable
+* Comparable
+* [[Modulable|Math]]
+* [[Dividable|Math]]
+* [[RealPowerable|Math]], RealPowerType has to adopt Comparable, Addable and IntegerLiteralConvertible
+* IntegerLiteralConvertible
+
+## isPerfect(x: X) -> Bool
+
+Returns whether the given number is perfect. This means the sum of its proper divisors equals the number itself. 6 is an example.
+
+protocols to adopt:
+* Equatable
+* Comparable
+* [[Addable|Math]]
+* [[Modulable|Math]]
+* [[Dividable|Math]]
+* [[RealPowerable|Math]], RealPowerType has to adopt Comparable, Addable and IntegerLiteralConvertible
+* IntegerLiteralConvertible
+
+## isAbundant(x: X) -> Bool
+
+Returns whether the given number is abundant. This means the sum of it's proper divisors is bigger than the number itself.
+
+protocols to adopt:
+* Equatable
+* Comparable
+* [[Addable|Math]]
+* [[Modulable|Math]]
+* [[Dividable|Math]]
+* [[RealPowerable|Math]], RealPowerType has to adopt Comparable, Addable and IntegerLiteralConvertible
+* IntegerLiteralConvertible
+
+## abundantsUpTo(x: X) -> Set<X>
+
+Returns a set containing the abundance up to (and maybe including) the given value.
+
+protocols to adopt:
+* Equatable
+* Comparable
+* [[Addable|Math]]
+* [[Modulable|Math]]
+* [[Dividable|Math]]
+* [[RealPowerable|Math]], RealPowerType has to adopt Comparable, Addable and IntegerLiteralConvertible
+* IntegerLiteralConvertible
+
+## isDeficient(x: X) -> Bool
+
+Returns whether the given number is deficient. This means the sum of it's proper divisors is smaller than the number itself.
+
+protocols to adopt:
+* Equatable
+* Comparable
+* [[Addable|Math]]
+* [[Modulable|Math]]
+* [[Dividable|Math]]
+* [[RealPowerable|Math]], RealPowerType has to adopt Comparable, Addable and IntegerLiteralConvertible
+* IntegerLiteralConvertible
+
+## gcd(a: X, b: X) -> X
+
+Returns the greatest common divisor of the two given numbers.
+
+protocols to adopt:
+* Equatable
+* [[Modulable|Math]]
+* IntegerLiteralConvertible
+
+## lcm(a: X, b: X) -> X
+
+Returns the greatest common divisor of the two given numbers.
+
+protocols to adopt:
+* Equatable
+* Comparable
+* [[Negatable|Math]]
+* [[Multiplicable|Math]]
+* [[Modulable|Math]]
 * IntegerLiteralConvertible
