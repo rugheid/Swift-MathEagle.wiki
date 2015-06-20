@@ -22,6 +22,14 @@ protocols to adopt:
 * [[SetCompliant|Math]]
 * IntegerLiteralConvertible
 
+## factorialsUpTo(x: X) -> [X]
+
+Returns the factorial values up to (and including) the x'th value. The index corresponds to the parameter for factorial, so factorialsUpTo(10)[5] == factorial(5).
+
+```swift
+factorialsUpTo(5) == [1, 1, 2, 6, 24, 120]
+```
+
 ## fib(x: X) -> X
 
 Returns the x'th Fibonacci number F(x) where F(0) = 0 and F(1) = 1.
