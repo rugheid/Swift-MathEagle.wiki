@@ -30,6 +30,14 @@ Returns the factorial values up to (and including) the x'th value. The index cor
 factorialsUpTo(5) == [1, 1, 2, 6, 24, 120]
 ```
 
+protocols to adopt:
+* Comparable
+* [[Addable|Math]]
+* [[Substractable|Math]]
+* [[Multiplicable|Math]]
+* [[SetCompliant|Math]]
+* IntegerLiteralConvertible
+
 ## fib(x: X) -> X
 
 Returns the x'th Fibonacci number F(x) where F(0) = 0 and F(1) = 1.
@@ -39,6 +47,11 @@ protocols to adopt:
 * [[Addable|Math]]
 * [[Substractable|Math]]
 * IntegerLiteralConvertible
+
+## digits(number: Int) -> [Int]
+
+Returns the digits of the given number, starting with the most significant.
+This function will be made generic as soon as possible
 
 ## sum(seq: SequenceType) -> Element
 
